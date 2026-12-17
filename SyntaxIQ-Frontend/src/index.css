@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 243 248 247;
+  --surface: 255 255 255;
+  --raised: 235 242 240;
+  --line: 211 223 220;
+  --ink: 12 27 27;
+  --muted: 80 103 101;
+  --faint: 133 153 150;
+  --accent: 15 118 110;
+  --azure: 2 132 199;
+  --ok: 16 150 94;
+  --warn: 190 115 8;
+  --danger: 215 48 62;
+  --on-accent: 255 255 255;
+  --hl-keyword: #0d7a6e; --hl-string: #a16207; --hl-number: #c2410c; --hl-comment: #7a918e;
+  --hl-title: #0369a1; --hl-built: #be185d; --hl-attr: #3f5b58;
+}
+.dark {
+  --canvas: 6 13 14;
+  --surface: 11 20 22;
+  --raised: 18 31 33;
+  --line: 31 49 51;
+  --ink: 226 242 240;
+  --muted: 138 164 161;
+  --faint: 90 115 113;
+  --accent: 45 212 191;
+  --azure: 56 189 248;
+  --ok: 52 211 153;
+  --warn: 251 191 36;
+  --danger: 248 113 113;
+  --on-accent: 3 22 22;
+  --hl-keyword: #5eead4; --hl-string: #fcd34d; --hl-number: #fdba74; --hl-comment: #5f7f7c;
+  --hl-title: #7dd3fc; --hl-built: #f9a8d4; --hl-attr: #a3c4c0;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { @apply bg-canvas text-ink font-sans antialiased; font-feature-settings: 'ss01', 'cv11'; }
+::selection { background: rgb(var(--accent) / 0.35); }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+@layer components {
+  .glass { @apply border border-line/80 bg-surface/70 backdrop-blur-xl; }
+  .panel { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .gradient-text { @apply bg-gradient-to-r from-accent to-azure bg-clip-text text-transparent; }
+  .input { @apply w-full rounded-lg border border-line bg-canvas/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition focus:border-accent/70 focus:ring-4 focus:ring-accent/15; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30; }
+  .btn-primary { @apply btn bg-gradient-to-b from-accent to-accent/85 text-[rgb(var(--on-accent))] shadow-glow hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line bg-surface/60 text-ink hover:bg-raised; }
+  .btn-quiet { @apply btn text-muted hover:bg-raised hover:text-ink; }
+  .kbd { @apply rounded border border-line bg-raised px-1.5 py-0.5 font-mono text-[10px] text-muted; }
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--line) / .35) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .35) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+}
+
+/* highlight.js token colours */
+.hljs { background: transparent; color: rgb(var(--ink)); }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: var(--hl-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition { color: var(--hl-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--hl-number); }
+.hljs-comment, .hljs-quote { color: var(--hl-comment); font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: var(--hl-title); }
+.hljs-built_in, .hljs-type, .hljs-class .hljs-title, .hljs-title.class_ { color: var(--hl-built); }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-params, .hljs-property { color: var(--hl-attr); }
+.hljs-deletion { color: rgb(var(--danger)); }
+
+.prose-sx { @apply text-[15px] leading-7 text-ink/90; }
+.prose-sx p { @apply my-3; }
+.prose-sx ul { @apply my-3 list-disc space-y-1 pl-5; }
+.prose-sx ol { @apply my-3 list-decimal space-y-1 pl-5; }
+.prose-sx h1, .prose-sx h2, .prose-sx h3 { @apply mt-5 mb-2 font-semibold text-ink; }
+.prose-sx h1 { @apply text-xl; } .prose-sx h2 { @apply text-lg; } .prose-sx h3 { @apply text-base; }
+.prose-sx a { @apply text-azure underline underline-offset-2; }
+.prose-sx :not(pre) > code { @apply rounded-md border border-line bg-raised px-1.5 py-0.5 font-mono text-[13px] text-accent; }
+.prose-sx blockquote { @apply my-3 border-l-2 border-accent/50 pl-4 text-muted; }
+.prose-sx table { @apply my-4 w-full text-left text-sm; }
+.prose-sx th, .prose-sx td { @apply border border-line px-3 py-2; }
+.prose-sx th { @apply bg-raised font-medium; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
